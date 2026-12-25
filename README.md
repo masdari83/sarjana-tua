@@ -19,7 +19,7 @@ berlisensi bebas yang dikreditkan.
   klip yang hampir diam ditolak (bisa dimatikan dengan `--allow-still`,
   tapi alasannya wajib dicatat manual).
 - Caption karaoke satu blok di bawah, kata aktif kuning, maks 2 baris.
-- Judul hook 2 baris huruf kapital di frame pertama.
+- Tanpa label teks SARJANA TUA, tanpa judul besar di dalam video dan tanpa panel hitam tengah; frame pertama visual bergerak penuh + logo kecil pojok atas saja.
 - Logo kecil pojok atas (~13% lebar, opacity 85%), tidak menutupi teks.
 - Narasi tempo sekitar 92% (`voice_tempo`), jangan dipercepat agar muat;
   pendekkan naskah.
@@ -43,7 +43,6 @@ Spec adegan (`examples/scenes.json`):
 
 ```json
 {
-  "title": "JUDUL HOOK\nDUA BARIS",
   "voice_tempo": 0.92,
   "narration": "narasi.mp3",
   "scenes": [
@@ -72,3 +71,37 @@ python3 tools/preview.py examples/scenes.json -o preview.html
 
 MIT. Klip, musik, dan suara yang dipakai tetap tanggung jawab pemakai:
 gunakan milik sendiri / lisensi bebas dan cantumkan kreditnya.
+
+## Tool 25 Desember 2026: pemeriksa video sebelum unggah
+
+Analisis GitHub hari ini (pencarian repo video, diurutkan bintang,
+diperbarui sejak Sep 2026): pola paling ramai masih editor video untuk
+agen AI (mis. HyperFrames, ~113 ribu bintang), disusul editor lossless,
+tool ffmpeg untuk agen AI berkontrak terbaca mesin (~18 ribu bintang),
+dan auto-clipper video pendek ber-subtitle karaoke. Renderer HTML-ke-MP4
+sudah dibuat kemarin, jadi jenis hari ini berbeda: **pemeriksa mutu**
+video jadi sebelum unggah, dengan laporan JSON agar bisa dipakai agen AI.
+Semua kode ditulis sendiri (Python stdlib + ffmpeg lokal, tanpa jaringan);
+tidak ada kode yang disalin dan tidak ada paket luar yang dijalankan.
+
+`tools/periksa_video.py` memeriksa: ukuran/durasi/fps, batas dan lama
+adegan (target 3-6 detik), tiap adegan benar-benar bergerak, visual
+adegan tidak berulang (sidik frame), layar hitam, hening panjang, dan
+volume. Hal yang tidak bisa dibuktikan dari file (karaoke bawah 60px
+kata aktif kuning, logo pojok atas, narasi tempo pelan ~92%, lisensi
+visual) dilaporkan sebagai cek manual, bukan diklaim lulus.
+
+```bash
+# periksa video pendek 1080x1920
+python3 tools/periksa_video.py video.mp4 --json laporan.json
+
+# video panjang horizontal 1920x1080
+python3 tools/periksa_video.py video-panjang.mp4 --mode panjang
+
+# demo: contoh bagus harus LULUS, contoh berulang+diam harus BELUM LULUS
+bash examples/periksa-demo.sh
+```
+
+Kode keluar 0 = lulus, 1 = ada yang gagal, 2 = file/alat bermasalah.
+Contoh laporan: `examples/contoh-laporan-periksa.json`.
+Log jenis tool tiap hari: `LOG.md`.

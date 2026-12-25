@@ -1,0 +1,24 @@
+# Log tool harian SARJANA TUA
+
+Satu jenis tool/skill ORIGINAL berbeda tiap hari, terinspirasi pola yang
+sedang ramai di GitHub. Baca log ini dulu agar tidak mengulang jenis yang
+sudah dibuat. Dilarang menyalin kode orang, me-remake video orang, dan
+menjalankan paket yang gagal pemeriksaan keamanan.
+
+| Tanggal | Jenis tool | Berkas utama | Pola GitHub yang dianalisis |
+| --- | --- | --- | --- |
+| 2026-12-24 | Renderer video vertikal dari spec JSON + pratinjau HTML per adegan | `tools/render.py`, `tools/preview.py`, `skill/SKILL.md` | HTML menjadi MP4, bedah video per adegan, video explainer pendek |
+| 2026-12-25 | Pemeriksa mutu video sebelum unggah (adegan bergerak berbeda, layar hitam, hening, volume, laporan JSON untuk agen) | `tools/periksa_video.py`, `examples/periksa-demo.sh` | Tool ffmpeg untuk agen AI berkontrak JSON, auto-clipper/pemeriksa highlight video pendek |
+
+## Aturan tetap semua tool
+
+- Visual bergerak **berbeda** tiap adegan; dilarang mengulang klip yang
+  sama dan dilarang foto diam di-zoom sebagai visual utama.
+- Karaoke satu blok di bawah, setara 60px pada 1080x1920, 2-5 kata
+  kapital tebal outline hitam, kata aktif kuning, maks 2 baris.
+- Logo kecil pojok atas 12-14% lebar, opacity 80-90%; tanpa label teks
+  SARJANA TUA, tanpa judul besar/panel hitam di tengah.
+- Narasi tempo pelan sekitar 92%; jangan dipercepat agar muat,
+  pendekkan naskah.
+- Hanya materi milik sendiri atau berlisensi bebas yang dikreditkan;
+  bukan potongan video/berita orang lain.

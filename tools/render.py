@@ -2,7 +2,8 @@
 """Render video vertikal SARJANA TUA dari spec JSON (ffmpeg).
 
 Original WAWA. Aturan: klip bergerak berbeda tiap adegan, caption karaoke
-satu blok di bawah (kata aktif kuning), judul hook, logo pojok atas,
+satu blok di bawah (kata aktif kuning), tanpa label teks SARJANA TUA,
+tanpa judul besar/panel hitam tengah, hanya logo kecil pojok atas,
 narasi tempo ~92%.
 """
 import argparse, hashlib, json, subprocess, sys, tempfile
@@ -41,16 +42,12 @@ PlayResY: {H}
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Karaoke,Noto Sans,60,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,0,2,60,60,400,1
-Style: Title,Noto Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,0,8,60,60,180,1
-Style: Label,Noto Sans,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,0,7,40,40,40,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"""]
     total = sum(s["seconds"] for s in spec["scenes"])
-    title = spec.get("title", "").replace("\n", "\\N")
-    if title:
-        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(min(3,total))},Title,,0,0,0,,{title}")
-    lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(total)},Label,,0,0,0,,SARJANA TUA")
+    # Tanpa label teks SARJANA TUA, tanpa judul besar tengah/panel hitam
+    # (Ayah 24 Des 2026): title di spec diabaikan; hanya logo pojok atas.
     t = 0.0
     for s in spec["scenes"]:
         words = s["text"].upper().split()

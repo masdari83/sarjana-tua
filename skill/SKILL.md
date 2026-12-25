@@ -28,8 +28,23 @@ Untuk agen AI yang membuat video vertikal dokumenter/berita/olahraga.
 ## Format
 
 - 1080×1920, 45–58 detik (dokumenter panjang: horizontal 8–10 menit).
-- Frame pertama: visual penuh + label SARJANA TUA + judul 2 baris kapital.
+- Frame pertama dan seluruh video: visual bergerak penuh layar + logo kecil pojok atas saja. TANPA label teks SARJANA TUA (kiri atas/di mana pun), TANPA teks putih besar/judul/hook di tengah dan TANPA panel hitam panjang di tengah.
 - Karaoke 2–4 kata, kapital tebal outline hitam, kata aktif kuning,
   bawah-tengah, maks 2 baris, ukuran setara 60px pada 1080×1920.
 - Hard cut saja, musik sangat pelan/original/berlisensi bebas atau tanpa musik.
 - Logo pojok atas 12–14% lebar, opacity 80–90%.
+
+## Pemeriksaan sebelum unggah (25 Des 2026)
+
+Sebelum unggah, jalankan pemeriksa mutu pada file jadi dan baca hasilnya:
+
+```bash
+python3 tools/periksa_video.py hasil.mp4 --json laporan.json
+```
+
+- Kode keluar 1 berarti ada adegan diam/berulang, layar hitam, format
+  salah, atau audio hilang: perbaiki dulu, jangan unggah.
+- Peringatan lama adegan/hening/volume wajib ditinjau, bukan diabaikan.
+- Bagian `cek_manual` di laporan (karaoke bawah 60px, logo pojok,
+  narasi tempo ~92%, lisensi visual, pendapat teratribusi) tetap dicek
+  mata manusia adegan demi adegan; tool tidak membuktikan bagian itu.
