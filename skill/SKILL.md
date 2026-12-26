@@ -48,3 +48,22 @@ python3 tools/periksa_video.py hasil.mp4 --json laporan.json
 - Bagian `cek_manual` di laporan (karaoke bawah 60px, logo pojok,
   narasi tempo ~92%, lisensi visual, pendapat teratribusi) tetap dicek
   mata manusia adegan demi adegan; tool tidak membuktikan bagian itu.
+
+## Perencanaan adegan dari naskah (26 Des 2026)
+
+Sebelum render, pecah naskah jadi rencana adegan dan bereskan
+peringatan-nya dulu:
+
+```bash
+python3 tools/rencana_adegan.py naskah.txt --judul "Judul" --ketat \
+  -o rencana.json --md rencana.md
+```
+
+- Kode keluar 1 pada `--ketat` berarti durasi meleset, hook lemah, atau
+  penutup tanpa pendapat teratribusi/pertanyaan: perbaiki naskah, jangan
+  percepat suara (tempo tetap sekitar 92%).
+- Tiap baris daftar adegan = satu klip bergerak **berbeda** yang terkait
+  kata kunci visualnya; ganti nama placeholder `klip-XX.mp4` dengan klip
+  asli milik sendiri/lisensi bebas, jangan memakai ulang klip yang sama.
+- Blok karaoke hasil rencana adalah patokan satu blok bawah 60px kata
+  aktif kuning; timing akhir tetap mengikuti audio narasi asli.

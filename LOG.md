@@ -10,6 +10,8 @@ menjalankan paket yang gagal pemeriksaan keamanan.
 | 2026-12-24 | Renderer video vertikal dari spec JSON + pratinjau HTML per adegan | `tools/render.py`, `tools/preview.py`, `skill/SKILL.md` | HTML menjadi MP4, bedah video per adegan, video explainer pendek |
 | 2026-12-25 | Pemeriksa mutu video sebelum unggah (adegan bergerak berbeda, layar hitam, hening, volume, laporan JSON untuk agen) | `tools/periksa_video.py`, `examples/periksa-demo.sh` | Tool ffmpeg untuk agen AI berkontrak JSON, auto-clipper/pemeriksa highlight video pendek |
 
+| 2026-12-26 | Perencana adegan dari naskah (adegan 3-6 detik tempo 92%, klip unik berbeda, blok karaoke 2-5 kata, kata kunci visual, cek hook/penutup, JSON siap render + daftar Markdown) | `tools/rencana_adegan.py`, `examples/rencana-demo.sh` | Sistem produksi video agen AI dari naskah, kartu resep adegan/shot list, caption karaoke untuk agen |
+
 ## Aturan tetap semua tool
 
 - Visual bergerak **berbeda** tiap adegan; dilarang mengulang klip yang

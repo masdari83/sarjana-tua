@@ -105,3 +105,42 @@ bash examples/periksa-demo.sh
 Kode keluar 0 = lulus, 1 = ada yang gagal, 2 = file/alat bermasalah.
 Contoh laporan: `examples/contoh-laporan-periksa.json`.
 Log jenis tool tiap hari: `LOG.md`.
+
+## Tool 26 Desember 2026: perencana adegan dari naskah
+
+Analisis GitHub hari ini (pencarian repo video editing, diurutkan bintang,
+diperbarui sejak Okt 2026): yang paling ramai editor/sistem produksi video
+untuk agen AI — HyperFrames (~113,9 ribu bintang, HTML jadi MP4),
+OpenMontage (~91 ribu, prompt jadi video lengkap dari naskah sampai render),
+video-use (~32,8 ribu), video-shotcraft (~29 ribu, kartu resep adegan +
+beat sync), dan ffmpeg-skill (~18,7 ribu, caption/hening/loudness untuk
+agen). Renderer sudah dibuat 24 Des dan pemeriksa mutu 25 Des, jadi jenis
+hari ini berbeda: **perencana adegan** — tahap naskah sebelum render.
+Semua kode ditulis sendiri (Python stdlib saja, tanpa jaringan); tidak ada
+kode yang disalin dan tidak ada paket luar yang dijalankan.
+
+`tools/rencana_adegan.py` memecah naskah narasi bahasa Indonesia menjadi
+adegan 3–6 detik pada tempo suara pelan 92% (125 kata/menit × 0,92 = 115
+efektif), memberi tiap adegan nama klip unik (`klip-01.mp4`, dst. — wajib
+klip bergerak berbeda), blok karaoke 2–5 kata untuk satu blok bawah 60px
+kata aktif kuning, kata kunci visual untuk mencari klip yang terkait
+narasi, serta peringatan bila total durasi meleset dari target, hook
+kalimat pertama tanpa angka/pertanyaan/konflik, atau penutup tanpa
+pendapat teratribusi dan pertanyaan komentar. Keluarannya JSON yang
+kompatibel dengan `tools/render.py` plus daftar adegan Markdown.
+
+```bash
+# naskah -> rencana adegan JSON + daftar adegan Markdown
+python3 tools/rencana_adegan.py examples/naskah-contoh.txt \
+  --judul "Judul video" --ketat -o rencana.json --md rencana.md
+
+# demo: contoh bagus harus LULUS, contoh jelek harus ditolak --ketat
+bash examples/rencana-demo.sh
+```
+
+Contoh hasil: `examples/contoh-rencana.json` dan
+`examples/contoh-rencana.md` (11 adegan, 57,4 detik, tanpa peringatan).
+Mode `--ketat` memberi kode keluar 1 bila ada peringatan, agar agen AI
+tidak lanjut render dengan naskah yang belum beres. Tool ini hanya
+merencanakan; bukti visual benar-benar bergerak/berbeda tetap dari
+`tools/periksa_video.py` pada file jadi. Log harian: `LOG.md`.

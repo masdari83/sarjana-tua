@@ -1,0 +1,224 @@
+{
+  "judul": "Contoh rencana adegan",
+  "voice_tempo": 0.92,
+  "narration": "",
+  "target_detik": 52.0,
+  "total_detik": 57.39,
+  "kata_per_menit_efektif": 115.0,
+  "jumlah_kata": 110,
+  "aturan": {
+    "visual": "bergerak dan berbeda tiap adegan, tanpa pengulangan",
+    "karaoke": "satu blok bawah setara 60px pada 1080x1920, 2-5 kata kapital, kata aktif kuning, maks 2 baris",
+    "suara": "tempo pelan 92%, jangan dipercepat agar muat",
+    "logo": "kecil pojok kanan atas, tanpa judul besar di tengah"
+  },
+  "peringatan": [],
+  "scenes": [
+    {
+      "clip": "klip-01.mp4",
+      "seconds": 5.74,
+      "text": "Mengapa 12 video sehari bisa gagal hanya karena satu adegan diam?",
+      "mulai": 0.0,
+      "selesai": 5.74,
+      "karaoke": [
+        "MENGAPA 12 VIDEO SEHARI",
+        "BISA GAGAL HANYA KARENA",
+        "SATU ADEGAN DIAM?"
+      ],
+      "kata_kunci_visual": [
+        "video",
+        "sehari",
+        "gagal",
+        "satu"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: video, sehari, gagal, satu. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-02.mp4",
+      "seconds": 5.74,
+      "text": "Karena penonton berhenti menonton saat gambar tidak bergerak dan teks tidak",
+      "mulai": 5.74,
+      "selesai": 11.48,
+      "karaoke": [
+        "KARENA PENONTON BERHENTI MENONTON",
+        "SAAT GAMBAR TIDAK BERGERAK",
+        "DAN TEKS TIDAK"
+      ],
+      "kata_kunci_visual": [
+        "penonton",
+        "berhenti",
+        "menonton",
+        "bergerak"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: penonton, berhenti, menonton, bergerak. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-03.mp4",
+      "seconds": 5.74,
+      "text": "mengikuti suara. Setiap adegan harus memakai klip bergerak yang berbeda, terkait",
+      "mulai": 11.48,
+      "selesai": 17.22,
+      "karaoke": [
+        "MENGIKUTI SUARA. SETIAP ADEGAN",
+        "HARUS MEMAKAI KLIP BERGERAK",
+        "YANG BERBEDA, TERKAIT"
+      ],
+      "kata_kunci_visual": [
+        "mengikuti",
+        "memakai",
+        "bergerak",
+        "berbeda"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: mengikuti, memakai, bergerak, berbeda. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-04.mp4",
+      "seconds": 3.65,
+      "text": "langsung dengan kata yang sedang diucapkan narator.",
+      "mulai": 17.22,
+      "selesai": 20.87,
+      "karaoke": [
+        "LANGSUNG DENGAN KATA YANG",
+        "SEDANG DIUCAPKAN NARATOR."
+      ],
+      "kata_kunci_visual": [
+        "langsung",
+        "diucapkan",
+        "narator",
+        "kata"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: langsung, diucapkan, narator, kata. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-05.mp4",
+      "seconds": 5.74,
+      "text": "Karaoke cukup satu blok di bawah, kata aktif berwarna kuning, tanpa",
+      "mulai": 20.87,
+      "selesai": 26.61,
+      "karaoke": [
+        "KARAOKE CUKUP SATU BLOK",
+        "DI BAWAH, KATA AKTIF",
+        "BERWARNA KUNING, TANPA"
+      ],
+      "kata_kunci_visual": [
+        "Karaoke",
+        "berwarna",
+        "cukup",
+        "satu"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: Karaoke, berwarna, cukup, satu. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-06.mp4",
+      "seconds": 5.74,
+      "text": "judul besar yang menutupi gambar. Suara narasi dibuat pelan dan mengalir,",
+      "mulai": 26.61,
+      "selesai": 32.35,
+      "karaoke": [
+        "JUDUL BESAR YANG MENUTUPI",
+        "GAMBAR. SUARA NARASI DIBUAT",
+        "PELAN DAN MENGALIR,"
+      ],
+      "kata_kunci_visual": [
+        "Suara",
+        "menutupi",
+        "mengalir",
+        "judul"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: Suara, menutupi, mengalir, judul. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-07.mp4",
+      "seconds": 4.17,
+      "text": "bukan dipercepat hanya agar naskah panjang bisa muat.",
+      "mulai": 32.35,
+      "selesai": 36.52,
+      "karaoke": [
+        "BUKAN DIPERCEPAT HANYA AGAR",
+        "NASKAH PANJANG BISA MUAT."
+      ],
+      "kata_kunci_visual": [
+        "dipercepat",
+        "panjang",
+        "bukan",
+        "naskah"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: dipercepat, panjang, bukan, naskah. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-08.mp4",
+      "seconds": 5.74,
+      "text": "Sebelum unggah, periksa lagi gerak, pengulangan visual, volume, dan kesesuaian orang",
+      "mulai": 36.52,
+      "selesai": 42.26,
+      "karaoke": [
+        "SEBELUM UNGGAH, PERIKSA LAGI",
+        "GERAK, PENGULANGAN VISUAL, VOLUME,",
+        "DAN KESESUAIAN ORANG"
+      ],
+      "kata_kunci_visual": [
+        "periksa",
+        "pengulangan",
+        "kesesuaian",
+        "unggah"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: periksa, pengulangan, kesesuaian, unggah. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-09.mp4",
+      "seconds": 5.74,
+      "text": "dengan konteks cerita. Menurut aturan SARJANA TUA, satu kesalahan saja berarti",
+      "mulai": 42.26,
+      "selesai": 48.0,
+      "karaoke": [
+        "DENGAN KONTEKS CERITA. MENURUT",
+        "ATURAN SARJANA TUA, SATU",
+        "KESALAHAN SAJA BERARTI"
+      ],
+      "kata_kunci_visual": [
+        "SARJANA",
+        "TUA",
+        "konteks",
+        "kesalahan"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: SARJANA, TUA, konteks, kesalahan. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-10.mp4",
+      "seconds": 5.74,
+      "text": "video diperbaiki dulu sebelum diterbitkan. Menurut Ayah, kesalahan apa yang paling",
+      "mulai": 48.0,
+      "selesai": 53.74,
+      "karaoke": [
+        "VIDEO DIPERBAIKI DULU SEBELUM",
+        "DITERBITKAN. MENURUT AYAH, KESALAHAN",
+        "APA YANG PALING"
+      ],
+      "kata_kunci_visual": [
+        "Ayah",
+        "diperbaiki",
+        "diterbitkan",
+        "kesalahan"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: Ayah, diperbaiki, diterbitkan, kesalahan. Bukan foto diam di-zoom, bukan potongan video orang."
+    },
+    {
+      "clip": "klip-11.mp4",
+      "seconds": 3.65,
+      "text": "sering membuat penonton langsung melewati video pendek?",
+      "mulai": 53.74,
+      "selesai": 57.39,
+      "karaoke": [
+        "SERING MEMBUAT PENONTON LANGSUNG",
+        "MELEWATI VIDEO PENDEK?"
+      ],
+      "kata_kunci_visual": [
+        "membuat",
+        "penonton",
+        "langsung",
+        "melewati"
+      ],
+      "kebutuhan_visual": "Klip BERGERAK berbeda dari semua adegan lain, terkait: membuat, penonton, langsung, melewati. Bukan foto diam di-zoom, bukan potongan video orang."
+    }
+  ]
+}
