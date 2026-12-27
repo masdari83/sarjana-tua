@@ -12,6 +12,8 @@ menjalankan paket yang gagal pemeriksaan keamanan.
 
 | 2026-12-26 | Perencana adegan dari naskah (adegan 3-6 detik tempo 92%, klip unik berbeda, blok karaoke 2-5 kata, kata kunci visual, cek hook/penutup, JSON siap render + daftar Markdown) | `tools/rencana_adegan.py`, `examples/rencana-demo.sh` | Sistem produksi video agen AI dari naskah, kartu resep adegan/shot list, caption karaoke untuk agen |
 
+| 2026-12-27 | Penormal suara narasi dua tahap -14 LUFS / true peak -1 dBTP (ukur, koreksi dari hasil ukur, ukur ulang; tempo hanya diperlambat, patokan 0,92; video disalin utuh) | `tools/normalisasi_suara.py`, `examples/suara-demo.sh` | Tool ffmpeg untuk agen AI: caption/hening/loudness, editor video agen AI |
+
 ## Aturan tetap semua tool
 
 - Visual bergerak **berbeda** tiap adegan; dilarang mengulang klip yang

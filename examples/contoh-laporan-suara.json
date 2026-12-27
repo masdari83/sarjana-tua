@@ -1,0 +1,27 @@
+{
+  "berkas_masuk": "contoh-suara/nada-pelan.wav",
+  "berkas_keluar": "contoh-suara/nada-normal.wav",
+  "video_disalin_tanpa_diubah": false,
+  "target_lufs": -14.0,
+  "batas_true_peak_dbtp": -1.0,
+  "tempo": 1.0,
+  "sebelum": {
+    "lufs": -47.85,
+    "true_peak_dbtp": -44.06,
+    "lra_lu": 0.0
+  },
+  "sesudah": {
+    "lufs": -14.05,
+    "true_peak_dbtp": -10.3,
+    "lra_lu": 0.0
+  },
+  "selisih_dari_target_lu": 0.05,
+  "lulus": true,
+  "cek_manual": [
+    "visual bergerak berbeda tiap adegan (tools/periksa_video.py)",
+    "karaoke satu blok di bawah setara 60px, kata aktif kuning",
+    "logo kecil pojok atas, tanpa judul/panel tengah",
+    "suara tetap natural pada tempo pelan, tidak dipercepat",
+    "musik original/berlisensi bebas atau tanpa musik"
+  ]
+}

@@ -144,3 +144,45 @@ Mode `--ketat` memberi kode keluar 1 bila ada peringatan, agar agen AI
 tidak lanjut render dengan naskah yang belum beres. Tool ini hanya
 merencanakan; bukti visual benar-benar bergerak/berbeda tetap dari
 `tools/periksa_video.py` pada file jadi. Log harian: `LOG.md`.
+
+## Tool 27 Desember 2026: penormal suara narasi -14 LUFS
+
+Analisis GitHub hari ini (pencarian repo video editing, diurutkan bintang,
+diperbarui sejak Okt 2026): yang paling ramai masih editor/sistem produksi
+video untuk agen AI — HyperFrames (~114,4 ribu bintang, HTML jadi MP4),
+OpenMontage (~91,2 ribu, prompt jadi video lengkap), lossless-cut
+(~47,6 ribu), video-use (~32,8 ribu), video-shotcraft (~29,2 ribu), dan
+ffmpeg-skill (~18,8 ribu, caption/hening/loudness untuk agen). Renderer
+sudah dibuat 24 Des, pemeriksa mutu 25 Des, dan perencana adegan 26 Des,
+jadi jenis hari ini berbeda: **penormal suara** — tahap loudness sebelum
+unggah. Semua kode ditulis sendiri (Python stdlib + ffmpeg lokal, tanpa
+jaringan); tidak ada kode yang disalin dan tidak ada paket luar yang
+dijalankan.
+
+`tools/normalisasi_suara.py` mengukur loudness berkas masuk, menerapkan
+koreksi dari hasil ukur itu (dua tahap, bukan tebakan), lalu mengukur
+ulang berkas keluar dan melaporkan lulus/belum apa adanya. Target bawaan
+aturan SARJANA TUA: -14 LUFS terintegrasi, true peak maksimal -1 dBTP.
+Tempo hanya boleh diperlambat 0,5-1,0 (patokan suara pelan sekitar 92% =
+`--tempo 0.92`); mempercepat suara agar muat ditolak — pendekkan naskah.
+Berkas video `.mp4/.mov/.mkv`: stream video disalin tanpa diubah, hanya
+audio yang dinormalkan, jadi visual bergerak berbeda tiap adegan dan
+karaoke satu blok di bawah 60px tetap utuh (tetap wajib dicek dengan
+`tools/periksa_video.py` dan mata manusia).
+
+```bash
+# narasi -> -14 LUFS, dengan laporan JSON
+python3 tools/normalisasi_suara.py narasi.mp3 -o narasi-normal.m4a \
+  --json laporan-suara.json
+
+# video jadi: visual disalin, audio dinormalkan, tempo pelan 92%
+python3 tools/normalisasi_suara.py hasil.mp4 -o hasil-normal.mp4 \
+  --tempo 0.92
+
+# demo: nada pelan harus naik ke -14 LUFS, tempo 1,2 harus ditolak
+bash examples/suara-demo.sh
+```
+
+Kode keluar 0 = lulus target, 1 = hasil di luar toleransi (jangan diklaim
+beres), 2 = berkas/alat/argumen bermasalah. Contoh laporan:
+`examples/contoh-laporan-suara.json`. Log harian: `LOG.md`.

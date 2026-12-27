@@ -67,3 +67,22 @@ python3 tools/rencana_adegan.py naskah.txt --judul "Judul" --ketat \
   asli milik sendiri/lisensi bebas, jangan memakai ulang klip yang sama.
 - Blok karaoke hasil rencana adalah patokan satu blok bawah 60px kata
   aktif kuning; timing akhir tetap mengikuti audio narasi asli.
+
+## Normalisasi suara sebelum unggah (27 Des 2026)
+
+Sebelum unggah, samakan loudness narasi/video jadi ke target dan baca
+laporan ukur ulangnya, jangan menebak volume:
+
+```bash
+python3 tools/normalisasi_suara.py hasil.mp4 -o hasil-normal.mp4 \
+  --json laporan-suara.json
+```
+
+- Target bawaan -14 LUFS terintegrasi, true peak maksimal -1 dBTP;
+  kode keluar 1 berarti hasil di luar toleransi, perbaiki dulu.
+- Tempo hanya boleh diperlambat (patokan pelan `--tempo 0.92`);
+  tool menolak tempo di atas 1,0 — pendekkan naskah, jangan percepat
+  suara agar muat.
+- Stream video disalin tanpa diubah: visual bergerak berbeda dan
+  karaoke bawah 60px tidak disentuh tool ini, tetap periksa dengan
+  `tools/periksa_video.py` dan mata manusia adegan demi adegan.
