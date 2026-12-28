@@ -1,0 +1,27 @@
+{
+  "berkas": "contoh-karaoke/bagus.ass",
+  "playres": [
+    1080,
+    1920
+  ],
+  "jumlah_blok": 4,
+  "karaoke_selesai_detik": 1.6,
+  "durasi_audio_detik": null,
+  "sinkron_suara": {
+    "kata_dicek": 4,
+    "meleset_di_atas_toleransi": 0,
+    "selisih_maks_detik": 0.05,
+    "toleransi_detik": 0.25,
+    "contoh_meleset": []
+  },
+  "gagal": [],
+  "peringatan": [],
+  "lulus": true,
+  "cek_manual": [
+    "visual bergerak berbeda tiap adegan (tools/periksa_video.py)",
+    "logo kecil pojok atas, tanpa judul/panel tengah",
+    "teks data tidak menutupi wajah subjek",
+    "narasi tempo pelan sekitar 92%, tidak dipercepat agar muat",
+    "dengar suara asli: kata aktif kuning benar-benar bersamaan"
+  ]
+}

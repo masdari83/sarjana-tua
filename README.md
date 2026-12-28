@@ -186,3 +186,44 @@ bash examples/suara-demo.sh
 Kode keluar 0 = lulus target, 1 = hasil di luar toleransi (jangan diklaim
 beres), 2 = berkas/alat/argumen bermasalah. Contoh laporan:
 `examples/contoh-laporan-suara.json`. Log harian: `LOG.md`.
+
+## Tool 28 Desember 2026: pemeriksa sinkron & gaya karaoke
+
+Analisis GitHub hari ini (pencarian repo video editing, diurutkan bintang,
+diperbarui sejak Okt 2026): yang paling ramai masih editor/sistem produksi
+video untuk agen AI — HyperFrames (~115,0 ribu bintang, HTML jadi MP4),
+OpenMontage (~91,5 ribu, prompt jadi video lengkap), lossless-cut
+(~47,7 ribu), video-use (~32,8 ribu), video-shotcraft (~29,4 ribu), dan
+ffmpeg-skill (~18,9 ribu, caption/buang hening/loudness untuk agen).
+Renderer sudah dibuat 24 Des, pemeriksa mutu 25 Des, perencana adegan
+26 Des, dan penormal suara 27 Des, jadi jenis hari ini berbeda:
+**pemeriksa karaoke** — tahap caption sebelum render/unggah. Semua kode
+ditulis sendiri (Python stdlib saja, tanpa jaringan, tanpa transkripsi
+cloud); tidak ada kode yang disalin dan tidak ada paket luar yang
+dijalankan.
+
+`tools/periksa_karaoke.py` memeriksa berkas `.ass`: PlayRes 1080x1920,
+font setara 60px tebal rata bawah-tengah, MarginV di zona aman (tidak
+tertutup UI platform, tidak di tengah), tiap blok 2-5 kata maks 2 baris,
+tepat satu kata aktif kuning, timing tidak tumpang tindih/berkedip, dan
+jeda antarblok. Bila waktu ucap asli per kata diberikan lewat
+`--waktu-kata` (JSON dari penyelarasan audio sendiri), kata aktif tiap
+blok dicocokkan berurutan dengan suara asli dan selisih di atas 0,25
+detik dinyatakan gagal — pembagian timing dari panjang huruf saja tidak
+lolos. Tanpa berkas itu sinkron suara tidak diklaim lulus. Visual
+bergerak berbeda, logo pojok atas, wajah tidak tertutup teks, dan narasi
+tempo pelan sekitar 92% tetap cek manual di laporan.
+
+```bash
+# periksa karaoke + sinkron terhadap waktu ucap asli
+python3 tools/periksa_karaoke.py karaoke.ass \
+  --waktu-kata waktu-kata.json --audio narasi.mp3 \
+  --json laporan-karaoke.json
+
+# demo: contoh bagus harus LULUS, contoh jelek harus BELUM LULUS
+bash examples/karaoke-demo.sh
+```
+
+Kode keluar 0 = lulus, 1 = ada yang gagal (jangan unggah), 2 = berkas
+bermasalah. Contoh laporan: `examples/contoh-laporan-karaoke.json`.
+Log harian: `LOG.md`.

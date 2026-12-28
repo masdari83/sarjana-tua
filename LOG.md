@@ -14,6 +14,8 @@ menjalankan paket yang gagal pemeriksaan keamanan.
 
 | 2026-12-27 | Penormal suara narasi dua tahap -14 LUFS / true peak -1 dBTP (ukur, koreksi dari hasil ukur, ukur ulang; tempo hanya diperlambat, patokan 0,92; video disalin utuh) | `tools/normalisasi_suara.py`, `examples/suara-demo.sh` | Tool ffmpeg untuk agen AI: caption/hening/loudness, editor video agen AI |
 
+| 2026-12-28 | Pemeriksa sinkron & gaya karaoke ASS (font 60px, MarginV zona aman, blok 2-5 kata maks 2 baris, tepat satu kata aktif kuning, timing tidak tumpang tindih, kata aktif vs waktu ucap asli >0,25 detik gagal, laporan JSON) | `tools/periksa_karaoke.py`, `examples/karaoke-demo.sh` | Tool ffmpeg untuk agen AI: caption/buang hening/loudness, editor video agen AI |
+
 ## Aturan tetap semua tool
 
 - Visual bergerak **berbeda** tiap adegan; dilarang mengulang klip yang

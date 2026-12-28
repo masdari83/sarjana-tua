@@ -86,3 +86,24 @@ python3 tools/normalisasi_suara.py hasil.mp4 -o hasil-normal.mp4 \
 - Stream video disalin tanpa diubah: visual bergerak berbeda dan
   karaoke bawah 60px tidak disentuh tool ini, tetap periksa dengan
   `tools/periksa_video.py` dan mata manusia adegan demi adegan.
+
+## Pemeriksaan karaoke sebelum render/unggah (28 Des 2026)
+
+Sebelum render atau unggah, periksa berkas karaoke `.ass` dan, bila ada,
+cocokkan dengan waktu ucap asli per kata:
+
+```bash
+python3 tools/periksa_karaoke.py karaoke.ass \
+  --waktu-kata waktu-kata.json --json laporan-karaoke.json
+```
+
+- Kode keluar 1 berarti font bukan setara 60px, MarginV tertutup UI atau
+  terlalu tengah, blok lebih dari 5 kata/2 baris, kata aktif kuning tidak
+  tepat satu, timing tumpang tindih, atau kata aktif meleset di atas 0,25
+  detik dari suara asli: perbaiki timing dari audio asli, jangan membagi
+  waktu dari panjang huruf dan jangan mempercepat suara (tempo tetap
+  sekitar 92%).
+- Tanpa `--waktu-kata`, yang lulus hanya struktur/gaya; sinkron suara
+  tetap wajib didengar manusia dan tidak boleh diklaim lulus.
+- Visual bergerak berbeda tiap adegan dan logo pojok atas tetap diperiksa
+  dengan `tools/periksa_video.py` dan mata manusia.
