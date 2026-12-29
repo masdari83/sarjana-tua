@@ -1,0 +1,48 @@
+{
+  "berkas": "narasi-contoh.wav",
+  "berkas_keluar": "narasi-rapat.wav",
+  "ambang_db": -35.0,
+  "hening_min_detik": 0.4,
+  "simpan_jeda_detik": 0.35,
+  "durasi_awal_detik": 5.2,
+  "durasi_rencana_detik": 3.7,
+  "durasi_terukur_detik": 3.7,
+  "detik_dipotong": 1.5,
+  "persen_dipotong": 28.8,
+  "jumlah_hening": 2,
+  "hening_dipotong": [
+    {
+      "mulai": 1.175,
+      "selesai": 2.025
+    },
+    {
+      "mulai": 4.55,
+      "selesai": 5.2
+    }
+  ],
+  "segmen_disimpan": [
+    {
+      "mulai": 0.0,
+      "selesai": 1.175,
+      "mulai_baru": 0.0
+    },
+    {
+      "mulai": 2.025,
+      "selesai": 4.55,
+      "mulai_baru": 1.175
+    }
+  ],
+  "tempo_diubah": false,
+  "kata_dipetakan": 3,
+  "kata_terbuang": [],
+  "peringatan": [],
+  "gagal": [],
+  "lulus": true,
+  "cek_manual": [
+    "dengar hasil penuh: jeda antar kalimat masih alami, tidak ada kata terpotong di tepi segmen",
+    "narasi tempo pelan sekitar 92% tidak diubah tool ini; jangan percepat suara agar muat, pendekkan naskah",
+    "visual bergerak berbeda tiap adegan dan logo pojok atas dicek pada video jadi (tools/periksa_video.py)",
+    "karaoke satu blok di bawah 60px kata aktif kuning dicek ulang dengan waktu kata baru (tools/periksa_karaoke.py)",
+    "loudness akhir -14 LUFS dicek tools/normalisasi_suara.py"
+  ]
+}

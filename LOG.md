@@ -28,3 +28,4 @@ menjalankan paket yang gagal pemeriksaan keamanan.
   pendekkan naskah.
 - Hanya materi milik sendiri atau berlisensi bebas yang dikreditkan;
   bukan potongan video/berita orang lain.
+| 2026-12-29 | Pemotong hening narasi (silencedetect, potong hanya kelebihan hening, jeda alami 0,35 detik dipertahankan, tempo tidak diubah, peta segmen + pemetaan waktu kata untuk karaoke, laporan JSON) | `tools/potong_hening.py`, `examples/hening-demo.sh` | Tool ffmpeg untuk agen AI: caption/buang hening/loudness, editor otomatis pemotong hening |

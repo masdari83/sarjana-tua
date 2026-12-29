@@ -227,3 +227,47 @@ bash examples/karaoke-demo.sh
 Kode keluar 0 = lulus, 1 = ada yang gagal (jangan unggah), 2 = berkas
 bermasalah. Contoh laporan: `examples/contoh-laporan-karaoke.json`.
 Log harian: `LOG.md`.
+
+## Tool 29 Desember 2026: pemotong hening narasi
+
+Analisis GitHub hari ini (pencarian repo video editing, diurutkan bintang,
+diperbarui sejak Okt 2026): yang paling ramai masih editor/sistem produksi
+video untuk agen AI — HyperFrames (~115,7 ribu bintang, HTML jadi MP4),
+OpenMontage (~91,7 ribu, prompt jadi video lengkap), lossless-cut
+(~47,7 ribu), video-use (~32,9 ribu), video-shotcraft (~29,6 ribu, kartu
+resep adegan + beat sync), dan ffmpeg-skill (~19,0 ribu,
+caption/buang hening/loudness untuk agen). Renderer sudah dibuat 24 Des,
+pemeriksa mutu 25 Des, perencana adegan 26 Des, penormal suara 27 Des,
+dan pemeriksa karaoke 28 Des, jadi jenis hari ini berbeda: **pemotong
+hening narasi** — tahap merapatkan jeda sebelum render. Semua kode
+ditulis sendiri (Python stdlib + ffmpeg lokal, tanpa jaringan); tidak ada
+kode yang disalin, tidak ada paket luar yang dijalankan, dan tidak ada
+video orang yang di-remake.
+
+`tools/potong_hening.py` mencari hening dengan `silencedetect`, lalu
+memotong hanya kelebihannya: jeda alami 0,35 detik di tengah tetap
+dipertahankan dan ruang napas kecil di awal/akhir tidak dibuang habis.
+Suara **tidak dipercepat** — tempo pelan sekitar 92% tetap utuh; bila
+hasil masih kepanjangan, pendekkan naskah. Laporan JSON memuat peta
+segmen lama ke baru, dan `--waktu-kata` memetakan waktu ucap asli per
+kata ke garis waktu baru supaya karaoke satu blok di bawah 60px tetap
+sinkron dan bisa dicek ulang dengan `tools/periksa_karaoke.py`. Kata
+yang jatuh di bagian terpotong dinyatakan gagal, bukan dibuang diam-diam.
+Tool ini hanya mengolah audio narasi; visual bergerak berbeda tiap
+adegan dan logo pojok atas tetap diperiksa pada video jadi.
+
+```bash
+# rapikan jeda narasi + petakan waktu kata untuk karaoke
+python3 tools/potong_hening.py narasi.mp3 -o narasi-rapat.m4a \
+  --waktu-kata waktu-kata.json \
+  --waktu-kata-baru waktu-kata-baru.json \
+  --json laporan-hening.json
+
+# demo: contoh bagus harus LULUS, contoh hampir semua hening BELUM LULUS
+bash examples/hening-demo.sh
+```
+
+Kode keluar 0 = lulus, 1 = potongan terlalu banyak/kata terbuang
+(tinjau dulu, jangan langsung render), 2 = berkas/alat bermasalah.
+Contoh laporan: `examples/contoh-laporan-hening.json`.
+Log harian: `LOG.md`.

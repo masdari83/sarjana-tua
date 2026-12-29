@@ -107,3 +107,25 @@ python3 tools/periksa_karaoke.py karaoke.ass \
   tetap wajib didengar manusia dan tidak boleh diklaim lulus.
 - Visual bergerak berbeda tiap adegan dan logo pojok atas tetap diperiksa
   dengan `tools/periksa_video.py` dan mata manusia.
+
+## Merapatkan jeda narasi sebelum render (29 Des 2026)
+
+Sebelum render, rapikan jeda hening narasi yang kepanjangan dan petakan
+waktu katanya, jangan mempercepat suara:
+
+```bash
+python3 tools/potong_hening.py narasi.mp3 -o narasi-rapat.m4a \
+  --waktu-kata waktu-kata.json \
+  --waktu-kata-baru waktu-kata-baru.json \
+  --json laporan-hening.json
+```
+
+- Tool memotong hanya kelebihan hening; jeda alami 0,35 detik tetap ada
+  dan tempo pelan sekitar 92% tidak diubah. Bila masih kepanjangan,
+  pendekkan naskah, jangan naikkan tempo.
+- Kode keluar 1 berarti potongan di atas 40% atau ada kata jatuh di
+  bagian terpotong: dengar hasil penuh dan perbaiki timing dulu.
+- Sesudahnya cek karaoke satu blok di bawah 60px dengan waktu kata baru
+  (`tools/periksa_karaoke.py`), loudness -14 LUFS
+  (`tools/normalisasi_suara.py`), dan visual bergerak berbeda tiap
+  adegan pada video jadi (`tools/periksa_video.py`).
